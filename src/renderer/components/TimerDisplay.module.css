@@ -1,0 +1,37 @@
+.container {
+  text-align: center;
+}
+
+.time {
+  font-size: 72px;
+  font-weight: 200;
+  letter-spacing: 6px;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.phaseLabel {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.progress {
+  width: 240px;
+  height: 3px;
+  background: #eee;
+  border-radius: 2px;
+  margin: 12px auto 0;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 2px;
+  transition: width 1s linear;
+}
+
+.progressBar.break {
+  background: #4ecdc4;
+}
