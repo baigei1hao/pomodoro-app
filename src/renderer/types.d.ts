@@ -47,12 +47,11 @@ interface PomodoroAPI {
     getAll: () => Promise<Settings>
     set: (key: string, value: string) => Promise<void>
   }
-}
-
-declare global {
-  interface Window {
-    pomodoro: PomodoroAPI
+  notify: {
+    phaseComplete: (from: string, to: string, count: number) => Promise<void>
   }
 }
 
-export {}
+interface Window {
+  pomodoro: PomodoroAPI
+}

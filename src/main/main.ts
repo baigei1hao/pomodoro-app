@@ -3,6 +3,7 @@ import path from 'path'
 import { initDb, closeDb } from '../db/connection'
 import { runMigrations } from '../db/migrations'
 import { registerIpcHandlers } from './ipc-handlers'
+import { createTray, destroyTray } from './tray'
 
 export let mainWindow: BrowserWindow | null = null
 
@@ -41,6 +42,7 @@ app.whenReady().then(async () => {
   runMigrations()
   registerIpcHandlers()
   createWindow()
+  createTray()
 })
 
 app.on('window-all-closed', () => {
@@ -48,6 +50,7 @@ app.on('window-all-closed', () => {
 })
 
 app.on('before-quit', () => {
+  destroyTray()
   closeDb()
 })
 

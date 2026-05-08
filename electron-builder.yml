@@ -1,0 +1,14 @@
+appId: com.pomodoro.timer
+productName: 番茄钟
+directories:
+  output: release
+  buildResources: assets
+files:
+  - dist/**/*
+  - package.json
+win:
+  target: nsis
+  icon: assets/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

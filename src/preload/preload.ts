@@ -25,6 +25,10 @@ const api = {
     getAll: () => ipcRenderer.invoke('settings:getAll'),
     set: (key: string, value: string) => ipcRenderer.invoke('settings:set', key, value),
   },
+  notify: {
+    phaseComplete: (from: string, to: string, count: number) =>
+      ipcRenderer.invoke('notify:phaseComplete', from, to, count),
+  },
 }
 
 contextBridge.exposeInMainWorld('pomodoro', api)

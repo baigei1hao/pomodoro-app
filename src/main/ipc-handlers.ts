@@ -2,6 +2,7 @@ import { ipcMain } from 'electron'
 import { TaskRepo } from '../db/repositories/task-repo'
 import { PomodoroRepo } from '../db/repositories/pomodoro-repo'
 import { SettingsRepo } from '../db/repositories/settings-repo'
+import { notifyPhaseComplete } from './notifications'
 
 export function registerIpcHandlers(): void {
   ipcMain.handle('task:list', () => TaskRepo.list())
@@ -33,4 +34,8 @@ export function registerIpcHandlers(): void {
   ipcMain.handle('settings:set', (_e, key: string, value: string) =>
     SettingsRepo.set(key, value)
   )
+
+  ipcMain.handle('notify:phaseComplete', (_e, from: string, to: string, count: number) => {
+    notifyPhaseComplete(from, to, count)
+  })
 }

@@ -1,0 +1,84 @@
+.page {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.itemDone {
+  opacity: 0.5;
+}
+
+.itemTitle {
+  flex: 1;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.itemTitleDone {
+  text-decoration: line-through;
+}
+
+.estimated {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.estInput {
+  width: 36px;
+  padding: 2px 4px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.moveBtns {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.moveBtn {
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  padding: 1px 4px;
+  line-height: 1;
+}
+
+.addForm {
+  display: flex;
+  gap: 8px;
+}
+
+.addInput {
+  flex: 1;
+}
